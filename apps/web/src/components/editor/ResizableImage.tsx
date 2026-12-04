@@ -71,10 +71,6 @@ const ResizableImageNodeView = ({
   const src = typeof node.attrs.src === "string" ? node.attrs.src : "";
   const [loadedSource, setLoadedSource] = useState<string | null>(null);
   const uploadPreview = loadedSource === src ? undefined : getImageUploadPreview(editor, src);
-  const finishUploadPreview = useCallback(() => {
-    setLoadedSource(src);
-    releaseImageUploadPreview(editor, src);
-  }, [editor, src]);
 
   const getAdjacentImageGroup = useCallback(() => {
     const position = getPos();
@@ -316,8 +312,10 @@ const ResizableImageNodeView = ({
         referrerPolicy={getImageReferrerPolicy(src)}
         data-upload-loading={uploadPreview ? "true" : undefined}
         style={uploadPreview ? { position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0 } : undefined}
-        onLoad={finishUploadPreview}
-        onError={finishUploadPreview}
+        onLoad={() => {
+          setLoadedSource(src);
+          releaseImageUploadPreview(editor, src);
+        }}
         onClick={(event) => {
           // A positioned figure does not occupy the full block wrapper. Select
           // its node explicitly instead of relying on coordinate hit testing.

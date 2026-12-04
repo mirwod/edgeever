@@ -5,7 +5,6 @@ const GITHUB_API_METHODS = [
   "getGithubPluginLatestManifest",
   "getGithubPluginRepositoryManifest",
   "getGithubPluginRelease",
-  "getGithubPluginSubmissionMetadata",
   "downloadGithubPluginAssetById",
   "downloadGithubPluginAsset",
 ];
